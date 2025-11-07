@@ -11,12 +11,12 @@ interface ProductCardProps {
 
 const ProductCard = ({ image, category, title, description, price }: ProductCardProps) => {
   return (
-    <div className="group bg-card rounded-lg overflow-hidden border border-border hover:shadow-xl transition-all duration-300">
+    <div className="group bg-card rounded-lg overflow-hidden border border-border hover:shadow-xl transition-all duration-500 hover:-translate-y-2">
       <div className="relative overflow-hidden aspect-square bg-muted">
         <img 
           src={image} 
           alt={title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
         />
         <Badge className="absolute top-4 left-4 bg-accent text-accent-foreground">
           {category}
@@ -33,9 +33,9 @@ const ProductCard = ({ image, category, title, description, price }: ProductCard
         
         <div className="flex items-center justify-between">
           <span className="text-3xl font-bold text-accent">
-            ${price}
+            ₹{price.toLocaleString('en-IN')}
           </span>
-          <Button variant="outline" className="border-accent text-accent hover:bg-accent hover:text-accent-foreground">
+          <Button variant="outline" className="border-accent text-accent hover:bg-accent hover:text-accent-foreground transition-all duration-300">
             View Details
           </Button>
         </div>

@@ -1,4 +1,5 @@
 import { Zap, Shield, Heart } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 const features = [
   {
@@ -19,10 +20,34 @@ const features = [
 ];
 
 const Features = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
+
   return (
-    <section id="features" className="py-20 bg-background">
+    <section ref={sectionRef} id="features" className="py-20 bg-background">
       <div className="container mx-auto px-6">
-        <h2 className="text-4xl font-bold text-center mb-16 text-foreground">
+        <h2 className={`text-4xl font-bold text-center mb-16 text-foreground transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           Why Choose StrideX
         </h2>
         
@@ -32,9 +57,12 @@ const Features = () => {
             return (
               <div 
                 key={index}
-                className="text-center p-8 rounded-lg bg-card border border-border hover:border-accent/50 transition-all duration-300 hover:shadow-lg"
+                className={`text-center p-8 rounded-lg bg-card border border-border hover:border-accent/50 transition-all duration-500 hover:shadow-lg hover:-translate-y-2 ${
+                  isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+                }`}
+                style={{ transitionDelay: `${index * 150}ms` }}
               >
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-accent/10 mb-6">
+                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-accent/10 mb-6 transition-transform duration-300 hover:scale-110">
                   <Icon className="h-8 w-8 text-accent" />
                 </div>
                 <h3 className="text-2xl font-bold mb-4 text-card-foreground">

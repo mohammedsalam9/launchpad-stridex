@@ -1,8 +1,20 @@
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroShoe from "@/assets/hero-shoe.jpg";
+import { useEffect, useState } from "react";
 
 const Hero = () => {
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrollY(window.scrollY);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <section 
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
@@ -11,15 +23,16 @@ const Hero = () => {
       }}
     >
       <div 
-        className="absolute inset-0 opacity-40"
+        className="absolute inset-0 opacity-40 transition-transform duration-100"
         style={{
           backgroundImage: `url(${heroShoe})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
+          transform: `translateY(${scrollY * 0.5}px) scale(${1 + scrollY * 0.0002})`,
         }}
       />
       
-      <div className="relative z-10 container mx-auto px-6 text-center">
+      <div className="relative z-10 container mx-auto px-6 text-center animate-fade-in">
         <h1 className="text-5xl md:text-7xl font-bold mb-6 text-primary-foreground">
           Step Into the Future
         </h1>
@@ -27,10 +40,10 @@ const Hero = () => {
           Experience the perfect blend of style, comfort, and performance with StrideX
         </p>
         
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up">
           <Button 
             size="lg" 
-            className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-8"
+            className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-8 transition-transform duration-200 hover:scale-105"
           >
             Explore Collection
             <ArrowRight className="ml-2 h-5 w-5" />
@@ -38,7 +51,7 @@ const Hero = () => {
           <Button 
             size="lg" 
             variant="outline"
-            className="text-lg px-8 border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10"
+            className="text-lg px-8 border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10 transition-transform duration-200 hover:scale-105"
           >
             Learn More
           </Button>
