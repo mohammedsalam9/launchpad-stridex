@@ -35,7 +35,13 @@ const ProductCard = ({ image, category, title, description, price }: ProductCard
           <span className="text-3xl font-bold text-accent">
             ₹{price.toLocaleString('en-IN')}
           </span>
-          <Button variant="outline" className="border-accent text-accent hover:bg-accent hover:text-accent-foreground transition-all duration-300">
+          <Button 
+            variant="outline" 
+            className="border-accent text-accent hover:bg-accent hover:text-accent-foreground transition-all duration-300"
+            onClick={() => {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          >
             View Details
           </Button>
         </div>

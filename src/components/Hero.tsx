@@ -41,20 +41,32 @@ const Hero = () => {
         </p>
         
         <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up">
-          <Button 
-            size="lg" 
-            className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-8 transition-transform duration-200 hover:scale-105"
-          >
-            Explore Collection
-            <ArrowRight className="ml-2 h-5 w-5" />
-          </Button>
-          <Button 
-            size="lg" 
-            variant="outline"
-            className="text-lg px-8 border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10 transition-transform duration-200 hover:scale-105"
-          >
-            Learn More
-          </Button>
+          <a href="#collection">
+            <Button 
+              size="lg" 
+              className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-8 transition-transform duration-200 hover:scale-105"
+              onClick={(e) => {
+                e.preventDefault();
+                document.querySelector("#collection")?.scrollIntoView({ behavior: "smooth" });
+              }}
+            >
+              Explore Collection
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+          </a>
+          <a href="#features">
+            <Button 
+              size="lg" 
+              variant="outline"
+              className="text-lg px-8 border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10 transition-transform duration-200 hover:scale-105"
+              onClick={(e) => {
+                e.preventDefault();
+                document.querySelector("#features")?.scrollIntoView({ behavior: "smooth" });
+              }}
+            >
+              Learn More
+            </Button>
+          </a>
         </div>
       </div>
     </section>

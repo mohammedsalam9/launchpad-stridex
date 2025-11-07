@@ -11,28 +11,28 @@ const products = [
     category: "Running",
     title: "Runner Pro",
     description: "Engineered for speed and endurance with advanced cushioning technology that responds to every step. Perfect for marathon runners and speed training.",
-    price: 10999,
+    price: 4999,
   },
   {
     image: shoe2,
     category: "Training",
     title: "Urban Elite",
     description: "Perfect blend of style and performance for the modern athlete. Sleek design meets cutting-edge comfort technology.",
-    price: 12699,
+    price: 5499,
   },
   {
     image: shoe3,
     category: "Lifestyle",
     title: "Flex Comfort",
     description: "All-day comfort for active lifestyles with adaptive flex technology. Your go-to shoe for everyday adventures.",
-    price: 10149,
+    price: 3999,
   },
   {
     image: shoe4,
     category: "Running",
     title: "Velocity Max",
     description: "Maximum speed meets maximum style. Bold design with explosive energy return for your fastest runs yet.",
-    price: 13549,
+    price: 5999,
   },
 ];
 
