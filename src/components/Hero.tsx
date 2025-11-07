@@ -1,0 +1,51 @@
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import heroShoe from "@/assets/hero-shoe.jpg";
+
+const Hero = () => {
+  return (
+    <section 
+      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      style={{
+        background: `linear-gradient(135deg, hsl(var(--hero-gradient-start)), hsl(var(--hero-gradient-end)))`,
+      }}
+    >
+      <div 
+        className="absolute inset-0 opacity-40"
+        style={{
+          backgroundImage: `url(${heroShoe})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      />
+      
+      <div className="relative z-10 container mx-auto px-6 text-center">
+        <h1 className="text-5xl md:text-7xl font-bold mb-6 text-primary-foreground">
+          Step Into the Future
+        </h1>
+        <p className="text-xl md:text-2xl mb-10 text-primary-foreground/90 max-w-3xl mx-auto">
+          Experience the perfect blend of style, comfort, and performance with StrideX
+        </p>
+        
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Button 
+            size="lg" 
+            className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-8"
+          >
+            Explore Collection
+            <ArrowRight className="ml-2 h-5 w-5" />
+          </Button>
+          <Button 
+            size="lg" 
+            variant="outline"
+            className="text-lg px-8 border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10"
+          >
+            Learn More
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Hero;
