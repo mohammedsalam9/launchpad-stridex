@@ -109,3 +109,50 @@ All colors MUST be HSL.
     @apply bg-background text-foreground;
   }
 }
+
+/* Responsive tweaks: ensure better spacing and readable hero on smaller devices */
+@media (max-width: 640px) {
+  /* slightly reduce container padding on very small screens */
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* make hero text more compact on small phones */
+  section.min-h-screen h1 {
+    font-size: 2rem; /* override large desktop headings */
+    line-height: 1.05;
+  }
+
+  section.min-h-screen p {
+    font-size: 1rem;
+  }
+
+  /* make product grid gaps and card spacing more compact */
+  .grid {
+    gap: 1rem;
+  }
+
+  /* ensure product images keep proper aspect and center focus */
+  .product-card img {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* ensure product card button and price stay visible and aligned */
+  .product-card .p-6 {
+    padding: 1rem;
+  }
+}
+
+/* Tablet tweaks */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  section.min-h-screen h1 {
+    font-size: 3rem;
+  }
+}

@@ -1,6 +1,8 @@
-import { ShoppingCart } from "lucide-react";
+import { ShoppingCart, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import CartModal from "@/components/CartModal";
 
 const Header = () => {
   const location = useLocation();
@@ -14,6 +16,26 @@ const Header = () => {
         element.scrollIntoView({ behavior: "smooth" });
       }
     }
+  };
+
+  const navigate = useNavigate();
+  const [user, setUser] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("user:v1");
+      if (raw) setUser(JSON.parse(raw).email || raw);
+    } catch {
+      setUser(null);
+    }
+  }, []);
+
+  const handleLogout = () => {
+    try {
+      localStorage.removeItem("user:v1");
+    } catch {}
+    setUser(null);
+    navigate("/login");
   };
 
   return (
@@ -43,16 +65,19 @@ const Header = () => {
             </>
           ) : (
             <>
-              <Link to="/#features" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors">
+              <Link to="/home#features" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors">
                 Features
               </Link>
-              <Link to="/#collection" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors">
+              <Link to="/home#collection" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors">
                 Collection
               </Link>
             </>
           )}
           <Link to="/contact" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors">
             Contact
+          </Link>
+          <Link to="/home" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors">
+            Home
           </Link>
         </div>
 
@@ -62,9 +87,23 @@ const Header = () => {
               Shop Now
             </Button>
           </a>
-          <Button variant="ghost" size="icon">
-            <ShoppingCart className="h-5 w-5" />
-          </Button>
+          {/* Dark mode toggle */}
+          <ThemeToggle />
+
+          {/* Cart modal trigger */}
+          <CartModal />
+
+          {/* Login / user */}
+          {user ? (
+            <div className="hidden md:flex items-center gap-2">
+              <span className="text-sm text-foreground/80">{user}</span>
+              <Button variant="ghost" size="sm" onClick={handleLogout}>Logout</Button>
+            </div>
+          ) : (
+            <Link to="/login">
+              <Button variant="ghost" size="sm">Login</Button>
+            </Link>
+          )}
         </div>
       </nav>
     </header>
@@ -72,3 +111,36 @@ const Header = () => {
 };
 
 export default Header;
+
+function ThemeToggle() {
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    try {
+      const stored = localStorage.getItem('theme');
+      if (stored) return stored === 'dark';
+      return document.documentElement.classList.contains('dark');
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    if (isDark) {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    }
+  }, [isDark]);
+
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      onClick={() => setIsDark((s) => !s)}
+    >
+      {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+    </Button>
+  );
+}

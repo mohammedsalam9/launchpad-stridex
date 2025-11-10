@@ -45,13 +45,13 @@ const Footer = () => {
               <li className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 mt-0.5 flex-shrink-0" />
                 <span className="text-primary-foreground/80">
-                  123 Sports Avenue, Fitness District, Mumbai, Maharashtra 400001
+                  StrideX Sports, D.K District, Mangalore, 575001
                 </span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-5 w-5 flex-shrink-0" />
-                <a href="tel:+911234567890" className="text-primary-foreground/80 hover:text-primary-foreground transition-colors">
-                  +91 123 456 7890
+                <a href="tel:+915467284387" className="text-primary-foreground/80 hover:text-primary-foreground transition-colors">
+                  +91 54672 84387
                 </a>
               </li>
               <li className="flex items-center gap-3">

@@ -85,8 +85,8 @@ const Contact = () => {
                     <div>
                       <h3 className="font-bold mb-1 text-card-foreground">Visit Us</h3>
                       <p className="text-muted-foreground">
-                        123 Sports Avenue, Fitness District<br />
-                        Mumbai, Maharashtra 400001
+                        StrideX Sports<br />
+                        D.K District, Mangalore, 575001
                       </p>
                     </div>
                   </div>
@@ -97,8 +97,8 @@ const Contact = () => {
                     </div>
                     <div>
                       <h3 className="font-bold mb-1 text-card-foreground">Call Us</h3>
-                      <a href="tel:+911234567890" className="text-muted-foreground hover:text-accent transition-colors">
-                        +91 123 456 7890
+                      <a href="tel:+915467284387" className="text-muted-foreground hover:text-accent transition-colors">
+                        +91 54672 84387
                       </a>
                     </div>
                   </div>

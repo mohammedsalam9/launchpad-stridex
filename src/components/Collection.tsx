@@ -7,32 +7,40 @@ import { useEffect, useRef, useState } from "react";
 
 const products = [
   {
+    id: "runner-pro",
     image: shoe1,
     category: "Running",
     title: "Runner Pro",
     description: "Engineered for speed and endurance with advanced cushioning technology that responds to every step. Perfect for marathon runners and speed training.",
     price: 4999,
+    sizes: ["6", "7", "8", "9", "10", "11", "12"],
   },
   {
+    id: "urban-elite",
     image: shoe2,
     category: "Training",
     title: "Urban Elite",
     description: "Perfect blend of style and performance for the modern athlete. Sleek design meets cutting-edge comfort technology.",
     price: 5499,
+    sizes: ["7", "8", "9", "10", "11"],
   },
   {
+    id: "flex-comfort",
     image: shoe3,
     category: "Lifestyle",
     title: "Flex Comfort",
     description: "All-day comfort for active lifestyles with adaptive flex technology. Your go-to shoe for everyday adventures.",
     price: 3999,
+    sizes: ["6", "7", "8", "9", "10"],
   },
   {
+    id: "velocity-max",
     image: shoe4,
     category: "Running",
     title: "Velocity Max",
     description: "Maximum speed meets maximum style. Bold design with explosive energy return for your fastest runs yet.",
     price: 5999,
+    sizes: ["7", "8", "9", "10", "11", "12"],
   },
 ];
 
@@ -73,11 +81,11 @@ const Collection = () => {
           </p>
         </div>
         
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {products.map((product, index) => (
             <div
               key={index}
-              className={`transition-all duration-700 ${
+              className={`transition-all duration-700 h-full ${
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
               }`}
               style={{ transitionDelay: `${index * 100}ms` }}

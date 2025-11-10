@@ -44,7 +44,7 @@ const Hero = () => {
           <a href="#collection">
             <Button 
               size="lg" 
-              className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-8 transition-transform duration-200 hover:scale-105"
+              className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-8 transition duration-200 ease-in-out hover:scale-105"
               onClick={(e) => {
                 e.preventDefault();
                 document.querySelector("#collection")?.scrollIntoView({ behavior: "smooth" });
@@ -58,7 +58,7 @@ const Hero = () => {
             <Button 
               size="lg" 
               variant="outline"
-              className="text-lg px-8 border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10 transition-transform duration-200 hover:scale-105"
+              className="text-lg px-8 border-primary-foreground/20 text-primary-foreground bg-transparent hover:bg-primary-foreground/10 hover:border-primary-foreground/40 transition duration-200 ease-in-out hover:scale-105 hover:shadow-lg"
               onClick={(e) => {
                 e.preventDefault();
                 document.querySelector("#features")?.scrollIntoView({ behavior: "smooth" });
